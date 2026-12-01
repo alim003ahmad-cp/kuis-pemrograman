@@ -7,6 +7,7 @@
 const QUESTION_DURATION = 15; // waktu tiap soal (detik)
 
 const QUESTIONS = [
+  /*
   {
     q: "Apa fungsi utama variabel dalam pemrograman?",
     options: [
@@ -42,6 +43,7 @@ const QUESTIONS = [
     answer: 2,
     explain: "Penomoran indeks array umumnya dimulai dari 0, sehingga elemen pertama berada di indeks 0."
   },
+  */
   {
     q: "Blok kode yang diberi nama dan bisa dipanggil berulang kali disebut...",
     options: ["Variabel", "Fungsi", "Komentar", "Tipe data"],
