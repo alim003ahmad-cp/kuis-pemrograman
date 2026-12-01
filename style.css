@@ -1,0 +1,139 @@
+/* style.css - tampilan bersama untuk halaman peserta dan operator */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+  background: linear-gradient(160deg, #7f1d1d, #b45309);
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 3vh;
+  padding: 22px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+.card.wide { max-width: 900px; }
+
+h1 { margin: 0 0 8px; font-size: 1.5rem; }
+h2 { margin: 12px 0; font-size: 1.25rem; line-height: 1.35; }
+.muted { color: #6b7280; font-size: .9rem; }
+
+input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  font-size: 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 10px;
+}
+input:focus { outline: none; border-color: #b45309; }
+
+.btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: #b91c1c;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn:hover { background: #991b1b; }
+.btn:disabled { background: #9ca3af; cursor: not-allowed; }
+.btn.ghost { color: #6b7280; background: transparent; border: 1px solid #d1d5db; }
+.btn.ghost:hover { background: #f3f4f6; }
+.btn.green { background: #15803d; }
+.btn.green:hover { background: #166534; }
+
+/* Penghitung waktu */
+.meta { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+.bar { height: 10px; overflow: hidden; background: #e5e7eb; border-radius: 99px; }
+#timerBar { height: 100%; width: 100%; background: #f59e0b; transition: width .25s linear; }
+
+/* Pilihan jawaban (warna A-D seperti kuis interaktif) */
+.options { display: grid; gap: 10px; margin: 14px 0; }
+.opt {
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  color: #fff;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.opt:nth-child(1) { background: #dc2626; }
+.opt:nth-child(2) { background: #2563eb; }
+.opt:nth-child(3) { background: #d97706; }
+.opt:nth-child(4) { background: #16a34a; }
+.opt:disabled { cursor: default; opacity: .45; }
+.opt.chosen { opacity: 1; border-color: #111827; }
+.opt.correct { opacity: 1; border-color: #111827; }
+
+/* Kotak informasi */
+.wait, .answerbox, .score, .leader, .status {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f3f4f6;
+}
+.wait { text-align: center; font-weight: 600; background: #fef3c7; }
+.status.ok { background: #dcfce7; color: #166534; font-weight: 600; }
+.status.no { background: #fee2e2; color: #991b1b; font-weight: 600; }
+.leader { background: #fef3c7; }
+.answerbox p { margin: 6px 0 0; }
+
+/* Papan skor */
+.board { margin: 12px 0; }
+.board .row {
+  display: flex;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 6px;
+  background: #f9fafb;
+  border-radius: 10px;
+}
+.board .row.me { background: #fef3c7; font-weight: 700; }
+.board .rk { width: 36px; color: #6b7280; }
+.board .nm { flex: 1; }
+.board .pt { font-weight: 700; }
+
+/* Layar pemenang */
+.winner {
+  margin: 14px 0;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #fde68a, #fbbf24);
+  border-radius: 16px;
+}
+.winner .crown { font-size: 2.6rem; }
+.winner .winname { margin: 6px 0; font-size: 2rem; font-weight: 800; }
+.winner .winscore { font-size: 1.3rem; font-weight: 700; }
+.congrats { font-size: 1.15rem; font-weight: 700; text-align: center; }
+
+/* Khusus operator */
+.ophead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.linkbox { padding: 10px 12px; margin: 10px 0; word-break: break-all; background: #f3f4f6; border-radius: 10px; font-family: monospace; font-size: .9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chip { padding: 6px 12px; background: #fef3c7; border-radius: 99px; font-size: .9rem; }
+.bigtimer { font-size: 2.2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.opdisplay { padding: 10px 14px; margin-bottom: 8px; color: #fff; font-weight: 600; border-radius: 10px; }
+.opdisplay:nth-child(1) { background: #dc2626; }
+.opdisplay:nth-child(2) { background: #2563eb; }
+.opdisplay:nth-child(3) { background: #d97706; }
+.opdisplay:nth-child(4) { background: #16a34a; }
+.opdisplay.dim { opacity: .35; }
+footer { margin-top: 18px; }
